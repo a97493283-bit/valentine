@@ -1,0 +1,180 @@
+02.03 11:22 AM
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>My Valentine </title>
+
+<style>
+body{
+  margin:0;
+  font-family:'Poppins',sans-serif;
+  background:linear-gradient(135deg,#fde2e4,#e8e8ff);
+  min-height:100vh;
+  overflow:hidden;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  color:#5a4a6e;
+  text-align:center;
+}
+
+.container{
+  width:90%;
+  max-width:900px;
+  z-index:2;
+}
+
+.card{
+  background:rgba(255,255,255,0.75);
+  backdrop-filter:blur(12px);
+  padding:30px;
+  border-radius:28px;
+  box-shadow:0 15px 35px rgba(0,0,0,0.15);
+}
+
+button{
+  padding:12px 28px;
+  margin:10px;
+  border:none;
+  border-radius:30px;
+  font-size:1rem;
+  font-weight:600;
+  cursor:pointer;
+  background:#fff;
+  color:#d6336c;
+}
+
+button:hover{ transform:scale(1.05); }
+
+#afterYes{ display:none; }
+
+.boxes{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:20px;
+  margin-top:25px;
+}
+
+.box{
+  background:rgba(255,255,255,0.85);
+  padding:22px;
+  border-radius:20px;
+}
+
+img{
+  width:100%;
+  border-radius:16px;
+  margin-top:10px;
+}
+
+/* Floating hearts */
+.heart{
+  position:fixed;
+  bottom:-20px;
+  font-size:18px;
+  animation:float 7s linear infinite;
+  opacity:0.6;
+}
+
+@keyframes float{
+  0%{transform:translateY(0); opacity:0.7;}
+  100%{transform:translateY(-110vh); opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<script>
+for(let i=0;i<22;i++){
+  let h=document.createElement("div");
+  h.innerHTML="🤍";
+  h.className="heart";
+  h.style.left=Math.random()*100+"vw";
+  h.style.animationDuration=(Math.random()*3+5)+"s";
+  h.style.fontSize=(Math.random()*14+14)+"px";
+  document.body.appendChild(h);
+}
+</script>
+
+<div class="container">
+
+  <!-- QUESTION -->
+  <div class="card" id="question">
+    <h1>Will you be my Valentine, Krishna? 🤍</h1>
+    <button onclick="yes()">YES </button>
+    <button id="noBtn" onmouseover="moveNo()">NO </button>
+  </div>
+
+  <!-- AFTER YES -->
+  <div class="card" id="afterYes">
+    <h1>Happy Valentine’s Day, Darling </h1>
+
+    <div class="boxes">
+
+      <!-- LOVE NOTE -->
+      <div class="box">
+        <h2> For You</h2>
+        <p>
+          Darling, you are my calm, my comfort,  
+          and the happiest part of my days.  
+          With you, everything feels softer and safer.  
+          I’m grateful for you, for us,  
+          and for every little moment we share 🤍
+        </p>
+        <p style="margin-top:12px;font-weight:600;">— From Ayushi ❤️</p>
+      </div>
+
+      <!-- PHOTO COLLAGE -->
+      <div class="box">
+        <h2>️ My Favorite You</h2>
+
+        <img src="PHOTO1_BASE64">
+        <img src="PHOTO2_BASE64">
+        <img src="PHOTO4_BASE64">
+
+        <p style="font-size:0.9rem;">Every version of you 🤍</p>
+      </div>
+
+      <!-- MUSIC (AUTO PLAY) -->
+      <div class="box">
+        <h2> Tu Chahiye</h2>
+        <p>This song always reminds me of you, darling 🤍</p>
+        <iframe
+          id="musicFrame"
+          width="100%"
+          height="170"
+          style="border-radius:14px;border:none;"
+          src="https://www.youtube.com/embed/0zGcUoRlhmw?autoplay=1&mute=1&rel=0"
+          allow="autoplay; encrypted-media"
+          allowfullscreen>
+        </iframe>
+        <p style="font-size:0.8rem;">(Tap to unmute )</p>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<script>
+function yes(){
+  document.getElementById("question").style.display="none";
+  document.getElementById("afterYes").style.display="block";
+
+  // unmute after interaction
+  let iframe = document.getElementById("musicFrame");
+  iframe.src = "https://www.youtube.com/embed/0zGcUoRlhmw?autoplay=1&rel=0";
+}
+
+function moveNo(){
+  let btn=document.getElementById("noBtn");
+  btn.style.position="absolute";
+  btn.style.left=Math.random()*80+"vw";
+  btn.style.top=Math.random()*80+"vh";
+}
+</script>
+
+</body>
+</html>
